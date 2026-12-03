@@ -1445,3 +1445,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 
 /* Keep the profile language control clear of the mobile navigation button. */
 @media (max-width: 850px) { .profile-language-switch { right: 68px; } }
+
+
+/* Keep the About TCS language switch clear of the mobile navigation button. */
+@media (max-width: 850px) { .about-language-switch { right: 68px; } }
