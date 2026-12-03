@@ -68,25 +68,25 @@
   ].join("\n");
   document.head.appendChild(style);
 
-  root.innerHTML = "<button class='tcsc-trigger' type='button' aria-expanded='false' aria-controls='tcsc-community-panel'><span class='tcsc-trigger-icon' aria-hidden='true'>↗</span><span>Komunitas TCS</span><span class='tcsc-chevron' aria-hidden='true'>⌃</span></button><section class='tcsc-panel' id='tcsc-community-panel' role='dialog' aria-label='Komunitas TCS' hidden><div class='tcsc-panel-head'><div><h2 class='tcsc-panel-title'>Terhubung dengan komunitas</h2><p class='tcsc-panel-description'>Pilih saluran WhatsApp atau grup Facebook.</p></div><button class='tcsc-close' type='button' aria-label='Tutup panel komunitas'>×</button></div><div class='tcsc-groups'></div></section>";
+  root.innerHTML = "<button class='tcsc-trigger' type='button' aria-expanded='false' aria-controls='tcsc-community-panel'><span class='tcsc-trigger-icon' aria-hidden='true'>↗</span><span data-i18n='community.trigger'>TCS Community</span><span class='tcsc-chevron' aria-hidden='true'>⌃</span></button><section class='tcsc-panel' id='tcsc-community-panel' role='dialog' aria-label='TCS Community' data-i18n-aria-label='community.trigger' hidden><div class='tcsc-panel-head'><div><h2 class='tcsc-panel-title' data-i18n='community.title'>Connect with the community</h2><p class='tcsc-panel-description' data-i18n='community.description'>Choose a WhatsApp channel or Facebook group.</p></div><button class='tcsc-close' type='button' aria-label='Close community panel' data-i18n-aria-label='community.close'>×</button></div><div class='tcsc-groups'></div></section>";
 
   const whatsapp = [
-    { name: "Arabia", url: "https://whatsapp.com/channel/0029VbEInjlJENxvx8QAow1V", type: "Saluran WhatsApp" },
-    { name: "Global", url: "https://whatsapp.com/channel/0029VbANzQeDzgT6qV5P2623", type: "Saluran WhatsApp" },
-    { name: "Amerika Latin", url: "https://whatsapp.com/channel/0029Vb9bJwx3QxRsTGxwgR0L", type: "Saluran WhatsApp" },
-    { name: "Saluran resmi TCS", url: "https://whatsapp.com/channel/0029VbDj294CRs1s4uu2ZI3T", type: "Saluran WhatsApp" }
+    { name: "Arabia", url: "https://whatsapp.com/channel/0029VbEInjlJENxvx8QAow1V", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
+    { name: "Global", url: "https://whatsapp.com/channel/0029VbANzQeDzgT6qV5P2623", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
+    { name: "Latin America", url: "https://whatsapp.com/channel/0029Vb9bJwx3QxRsTGxwgR0L", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
+    { name: "Saluran resmi TCS", url: "https://whatsapp.com/channel/0029VbDj294CRs1s4uu2ZI3T", type: "WhatsApp Channel", typeKey: "community.whatsappType" }
   ];
   const facebook = [
-    { name: "The Choco Studios Sharing", url: "https://www.facebook.com/share/g/1GB8ivQdzy/", type: "Grup Facebook" },
-    { name: "UMKM Bersatu Promosi Jual Beli", url: "https://www.facebook.com/share/g/19uLqnUvyk/", type: "Grup Facebook" }
+    { name: "The Choco Studios Sharing", url: "https://www.facebook.com/share/g/1GB8ivQdzy/", type: "Facebook Group", typeKey: "community.facebookType" },
+    { name: "UMKM Bersatu Promosi Jual Beli", url: "https://www.facebook.com/share/g/19uLqnUvyk/", type: "Facebook Group", typeKey: "community.facebookType" }
   ];
 
-  function addGroup(title, entries, mark) {
+  function addGroup(title, entries, mark, titleKey) {
     const group = document.createElement("section");
     group.className = "tcsc-group";
     const heading = document.createElement("h3");
     heading.className = "tcsc-group-title";
-    heading.textContent = title;
+    heading.textContent = title;heading.dataset.i18n = titleKey;
     const list = document.createElement("div");
     list.className = "tcsc-list";
 
@@ -108,7 +108,7 @@
       const name = document.createElement("strong");
       name.textContent = entry.name;
       const kind = document.createElement("small");
-      kind.textContent = entry.type;
+      kind.textContent = entry.type;kind.dataset.i18n = entry.typeKey;
       copy.append(name, kind);
 
       const arrow = document.createElement("span");
@@ -124,8 +124,8 @@
     root.querySelector(".tcsc-groups").appendChild(group);
   }
 
-  addGroup("Saluran WhatsApp", whatsapp, "WA");
-  addGroup("Grup Facebook", facebook, "f");
+  addGroup("WhatsApp channels", whatsapp, "WA", "community.whatsapp");
+  addGroup("Facebook groups", facebook, "f", "community.facebook");
   document.body.appendChild(root);
 
   const trigger = root.querySelector(".tcsc-trigger");

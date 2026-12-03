@@ -29,10 +29,10 @@ function addNotice(){
  box.setAttribute("role","note");
  box.setAttribute("aria-live","polite");
  const message=document.createElement("span");
- message.textContent="Kami menggunakan analitik kunjungan untuk mengukur sesi dan mengidentifikasi aktivitas bot. Data disimpan tanpa menyimpan alamat IP mentah.";
+ message.textContent="We use visit analytics to measure sessions and identify bot activity. Data is stored without retaining raw IP addresses.";message.dataset.i18n="analytics.notice";
  const close=document.createElement("button");
  close.type="button";
- close.textContent="Tutup";
+ close.textContent="Close";close.dataset.i18n="analytics.close";
  let timer=0,closed=false;
  const dismiss=()=>{
   if(closed)return;
@@ -65,13 +65,13 @@ document.addEventListener("click",event=>{
  const code=(link.dataset.tcsProductCode||url.split("/").filter(Boolean).slice(-2,-1)[0]||label).toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-|-$/g,"").slice(0,100)||"tcs-download";
  const version=link.dataset.tcsVersion||"";
  const dialog=document.createElement("dialog");dialog.className="tcs-download-dialog";
- dialog.innerHTML='<h2>Catat unduhan produk</h2><p class="hint">Nama dan email bersifat opsional. Jika dilewati, unduhan akan tercatat sebagai anonim.</p><form method="dialog"><label>Nama (opsional)<input name="name" maxlength="120" autocomplete="name"></label><label>Email (opsional)<input name="email" type="email" maxlength="254" autocomplete="email"></label><p class="hint" data-error></p><button type="submit">Lanjutkan unduhan</button><button class="secondary" type="button" data-skip>Lewati dan unduh</button></form>';
+ dialog.innerHTML='<h2 data-i18n="analytics.dialogTitle">Record product download</h2><p class="hint" data-i18n="analytics.dialogHint">Name and email are optional. If skipped, the download will be recorded anonymously.</p><form method="dialog"><label><span data-i18n="analytics.nameLabel">Name (optional)</span><input name="name" maxlength="120" autocomplete="name" data-i18n-placeholder="analytics.namePlaceholder"></label><label><span data-i18n="analytics.emailLabel">Email (optional)</span><input name="email" type="email" maxlength="254" autocomplete="email" data-i18n-placeholder="analytics.emailPlaceholder"></label><p class="hint" data-error></p><button type="submit" data-i18n="analytics.continue">Continue download</button><button class="secondary" type="button" data-skip data-i18n="analytics.skip">Skip and download</button></form>';
  document.body.append(dialog);
  const form=dialog.querySelector("form");
  form.addEventListener("submit",e=>{
   e.preventDefault();
   const name=form.elements.name.value.trim(),email=form.elements.email.value.trim().toLowerCase();
-  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){dialog.querySelector("[data-error]").textContent="Alamat email tidak valid.";return;}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){dialog.querySelector("[data-error]").textContent=window.TCSLanguage?.t("analytics.emailInvalid")||"Please enter a valid email address."return;}
   continueDownload(url,link.target,code,label,version,name,email,dialog,link);
  });
  dialog.querySelector("[data-skip]").addEventListener("click",()=>continueDownload(url,link.target,code,label,version,"","",dialog,link));

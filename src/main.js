@@ -134,6 +134,7 @@ if (root) {
     ],
     "founder-profile": [".founder-portrait", ".founder-copy"],
     work: [".work-heading", ".work-index-row"],
+    services: [".services-heading", ".service-card"],
     principles: [
       ".principles-editorial > h2",
       ".principles-list article"
