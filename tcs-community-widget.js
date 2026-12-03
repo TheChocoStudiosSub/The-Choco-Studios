@@ -56,9 +56,9 @@
     "#tcs-community-widget .tcsc-group{margin-top:14px;}",
     "#tcs-community-widget .tcsc-group-title{margin:0 0 8px;color:var(--tcsc-text);font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;}",
     "#tcs-community-widget .tcsc-list{display:grid;gap:7px;}",
-    "#tcs-community-widget .tcsc-link{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;min-height:51px;padding:8px 10px;border:1px solid var(--tcsc-border);border-radius:12px;background:var(--tcsc-bg);color:var(--tcsc-text);text-decoration:none;transition:border-color .18s ease,transform .18s ease,background .18s ease;}",
+    "#tcs-community-widget .tcsc-link{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:10px;min-height:51px;padding:8px 10px;border:1px solid var(--tcsc-border);border-radius:12px;background:var(--tcsc-bg);color:var(--tcsc-text);text-decoration:none;transition:border-color .18s ease,transform .18s ease,background .18s ease;}",
     "#tcs-community-widget .tcsc-link:hover{transform:translateY(-1px);border-color:var(--tcsc-accent);background:var(--tcsc-panel);}",
-    "#tcs-community-widget .tcsc-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--tcsc-accent);color:var(--tcsc-accentText);font-size:10px;font-weight:900;letter-spacing:-.03em;}",
+    "#tcs-community-widget .tcsc-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--tcsc-accent);color:var(--tcsc-accentText);font-size:10px;font-weight:900;letter-spacing:-.03em;}","#tcs-community-widget .tcsc-mark-image{display:block;width:36px;height:36px;border:1px solid var(--tcsc-border);border-radius:50%;background:var(--tcsc-panel);object-fit:cover;}",
     "#tcs-community-widget .tcsc-link-copy{display:grid;gap:2px;min-width:0;}",
     "#tcs-community-widget .tcsc-link-copy strong{overflow-wrap:anywhere;color:var(--tcsc-text);font-size:12px;font-weight:800;line-height:1.3;}",
     "#tcs-community-widget .tcsc-link-copy small{color:var(--tcsc-muted);font-size:10px;line-height:1.3;}",
@@ -70,10 +70,10 @@
   root.innerHTML = "<button class='tcsc-trigger' type='button' aria-expanded='false' aria-controls='tcsc-community-panel'><span class='tcsc-trigger-icon' aria-hidden='true'></span><span data-i18n='community.trigger'>TCS Community</span><span class='tcsc-chevron' aria-hidden='true'>+</span></button><section class='tcsc-panel' id='tcsc-community-panel' role='dialog' aria-label='TCS Community' data-i18n-aria-label='community.trigger' hidden><div class='tcsc-panel-head'><div><h2 class='tcsc-panel-title' data-i18n='community.title'>Connect with the community</h2><p class='tcsc-panel-description' data-i18n='community.description'>Choose a WhatsApp channel or Facebook group.</p></div><button class='tcsc-close' type='button' aria-label='Close community panel' data-i18n-aria-label='community.close'>×</button></div><div class='tcsc-groups'></div></section>";
 
   const whatsapp = [
-    { name: "Arabia", url: "https://whatsapp.com/channel/0029VbEInjlJENxvx8QAow1V", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
-    { name: "Global", url: "https://whatsapp.com/channel/0029VbANzQeDzgT6qV5P2623", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
-    { name: "Latin America", url: "https://whatsapp.com/channel/0029Vb9bJwx3QxRsTGxwgR0L", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
-    { name: "Saluran resmi TCS", url: "https://whatsapp.com/channel/0029VbDj294CRs1s4uu2ZI3T", type: "WhatsApp Channel", typeKey: "community.whatsappType" }
+    { name: "Arabia", url: "https://whatsapp.com/channel/0029VbEInjlJENxvx8QAow1V", image: "/assets/community/whatsapp-arabia.jpg", imageAlt: "Logo saluran WhatsApp Arabia", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
+    { name: "Global", url: "https://whatsapp.com/channel/0029VbANzQeDzgT6qV5P2623", image: "/assets/community/whatsapp-global.jpg", imageAlt: "Logo saluran WhatsApp Global", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
+    { name: "Latin America", url: "https://whatsapp.com/channel/0029Vb9bJwx3QxRsTGxwgR0L", image: "/assets/community/whatsapp-amerika-latin.jpg", imageAlt: "Logo saluran WhatsApp Latin America", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
+    { name: "Saluran resmi TCS", url: "https://whatsapp.com/channel/0029VbDj294CRs1s4uu2ZI3T", image: "/assets/community/whatsapp-officials.jpg", imageAlt: "Logo saluran resmi WhatsApp TCS", type: "WhatsApp Channel", typeKey: "community.whatsappType" }
   ];
   const facebook = [
     { name: "The Choco Studios Sharing", url: "https://www.facebook.com/share/g/1GB8ivQdzy/", type: "Facebook Group", typeKey: "community.facebookType" },
@@ -97,10 +97,19 @@
       link.rel = "noopener noreferrer";
       link.setAttribute("aria-label", entry.name + " — " + entry.type + ", buka di tab baru");
 
-      const badge = document.createElement("span");
-      badge.className = "tcsc-mark";
-      badge.setAttribute("aria-hidden", "true");
-      badge.textContent = mark;
+      const badge = entry.image ? document.createElement("img") : document.createElement("span");
+      badge.className = entry.image ? "tcsc-mark tcsc-mark-image" : "tcsc-mark";
+      if (entry.image) {
+        badge.src = entry.image;
+        badge.alt = entry.imageAlt || (entry.name + " WhatsApp channel logo");
+        badge.width = 36;
+        badge.height = 36;
+        badge.loading = "lazy";
+        badge.decoding = "async";
+      } else {
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = mark;
+      }
 
       const copy = document.createElement("span");
       copy.className = "tcsc-link-copy";
