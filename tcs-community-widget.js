@@ -54,7 +54,7 @@
     "#tcs-community-widget .tcsc-panel-description{margin:4px 0 0;color:var(--tcsc-muted);font-size:11px;line-height:1.55;}",
     "#tcs-community-widget .tcsc-close{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid var(--tcsc-border);border-radius:50%;background:transparent;color:var(--tcsc-text);font-size:19px;line-height:1;cursor:pointer;}",
     "#tcs-community-widget .tcsc-group{margin-top:14px;}",
-    "#tcs-community-widget .tcsc-group-title{margin:0 0 8px;color:var(--tcsc-muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}",
+    "#tcs-community-widget .tcsc-group-title{margin:0 0 8px;color:var(--tcsc-text);font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;}",
     "#tcs-community-widget .tcsc-list{display:grid;gap:7px;}",
     "#tcs-community-widget .tcsc-link{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;min-height:51px;padding:8px 10px;border:1px solid var(--tcsc-border);border-radius:12px;background:var(--tcsc-bg);color:var(--tcsc-text);text-decoration:none;transition:border-color .18s ease,transform .18s ease,background .18s ease;}",
     "#tcs-community-widget .tcsc-link:hover{transform:translateY(-1px);border-color:var(--tcsc-accent);background:var(--tcsc-panel);}",
