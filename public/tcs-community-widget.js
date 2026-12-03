@@ -56,19 +56,18 @@
     "#tcs-community-widget .tcsc-group{margin-top:14px;}",
     "#tcs-community-widget .tcsc-group-title{margin:0 0 8px;color:var(--tcsc-muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}",
     "#tcs-community-widget .tcsc-list{display:grid;gap:7px;}",
-    "#tcs-community-widget .tcsc-link{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:10px;min-height:51px;padding:8px 10px;border:1px solid var(--tcsc-border);border-radius:12px;background:var(--tcsc-bg);color:var(--tcsc-text);text-decoration:none;transition:border-color .18s ease,transform .18s ease,background .18s ease;}",
+    "#tcs-community-widget .tcsc-link{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;min-height:51px;padding:8px 10px;border:1px solid var(--tcsc-border);border-radius:12px;background:var(--tcsc-bg);color:var(--tcsc-text);text-decoration:none;transition:border-color .18s ease,transform .18s ease,background .18s ease;}",
     "#tcs-community-widget .tcsc-link:hover{transform:translateY(-1px);border-color:var(--tcsc-accent);background:var(--tcsc-panel);}",
     "#tcs-community-widget .tcsc-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--tcsc-accent);color:var(--tcsc-accentText);font-size:10px;font-weight:900;letter-spacing:-.03em;}",
     "#tcs-community-widget .tcsc-link-copy{display:grid;gap:2px;min-width:0;}",
     "#tcs-community-widget .tcsc-link-copy strong{overflow-wrap:anywhere;color:var(--tcsc-text);font-size:12px;font-weight:800;line-height:1.3;}",
     "#tcs-community-widget .tcsc-link-copy small{color:var(--tcsc-muted);font-size:10px;line-height:1.3;}",
-    "#tcs-community-widget .tcsc-arrow{color:var(--tcsc-muted);font-size:14px;}",
     "@media(max-width:520px){#tcs-community-widget{right:12px;bottom:12px;}#tcs-community-widget[data-theme='helpcenter']{left:12px;right:auto;}#tcs-community-widget .tcsc-trigger{min-height:46px;padding:0 13px;}#tcs-community-widget .tcsc-panel{width:calc(100vw - 24px);max-height:70vh;padding:14px;}}",
     "@media(prefers-reduced-motion:reduce){#tcs-community-widget .tcsc-trigger,#tcs-community-widget .tcsc-link{transition:none;}}"
   ].join("\n");
   document.head.appendChild(style);
 
-  root.innerHTML = "<button class='tcsc-trigger' type='button' aria-expanded='false' aria-controls='tcsc-community-panel'><span class='tcsc-trigger-icon' aria-hidden='true'>↗</span><span data-i18n='community.trigger'>TCS Community</span><span class='tcsc-chevron' aria-hidden='true'>⌃</span></button><section class='tcsc-panel' id='tcsc-community-panel' role='dialog' aria-label='TCS Community' data-i18n-aria-label='community.trigger' hidden><div class='tcsc-panel-head'><div><h2 class='tcsc-panel-title' data-i18n='community.title'>Connect with the community</h2><p class='tcsc-panel-description' data-i18n='community.description'>Choose a WhatsApp channel or Facebook group.</p></div><button class='tcsc-close' type='button' aria-label='Close community panel' data-i18n-aria-label='community.close'>×</button></div><div class='tcsc-groups'></div></section>";
+  root.innerHTML = "<button class='tcsc-trigger' type='button' aria-expanded='false' aria-controls='tcsc-community-panel'><span class='tcsc-trigger-icon' aria-hidden='true'></span><span data-i18n='community.trigger'>TCS Community</span><span class='tcsc-chevron' aria-hidden='true'>+</span></button><section class='tcsc-panel' id='tcsc-community-panel' role='dialog' aria-label='TCS Community' data-i18n-aria-label='community.trigger' hidden><div class='tcsc-panel-head'><div><h2 class='tcsc-panel-title' data-i18n='community.title'>Connect with the community</h2><p class='tcsc-panel-description' data-i18n='community.description'>Choose a WhatsApp channel or Facebook group.</p></div><button class='tcsc-close' type='button' aria-label='Close community panel' data-i18n-aria-label='community.close'>×</button></div><div class='tcsc-groups'></div></section>";
 
   const whatsapp = [
     { name: "Arabia", url: "https://whatsapp.com/channel/0029VbEInjlJENxvx8QAow1V", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
@@ -111,12 +110,7 @@
       kind.textContent = entry.type;kind.dataset.i18n = entry.typeKey;
       copy.append(name, kind);
 
-      const arrow = document.createElement("span");
-      arrow.className = "tcsc-arrow";
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
-
-      link.append(badge, copy, arrow);
+      link.append(badge, copy);
       list.appendChild(link);
     });
 
@@ -135,7 +129,7 @@
   function setOpen(open, returnFocus) {
     panel.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
-    trigger.querySelector(".tcsc-chevron").textContent = open ? "⌄" : "⌃";
+    trigger.querySelector(".tcsc-chevron").textContent = open ? "−" : "+";
     if (open) {
       closeButton.focus({ preventScroll: true });
     } else if (returnFocus) {
