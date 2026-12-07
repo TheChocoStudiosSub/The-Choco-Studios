@@ -1,6 +1,14 @@
 (() => {
   "use strict";
 
+  if (!document.querySelector('script[data-tcs-platform-telemetry]')) {
+    const telemetry = document.createElement("script");
+    telemetry.src = "/tcs-platform-telemetry.js";
+    telemetry.defer = true;
+    telemetry.dataset.tcsPlatformTelemetry = "true";
+    document.head.appendChild(telemetry);
+  }
+
   const currentScript = document.currentScript;
   const theme = currentScript && currentScript.dataset && currentScript.dataset.theme
     ? currentScript.dataset.theme
