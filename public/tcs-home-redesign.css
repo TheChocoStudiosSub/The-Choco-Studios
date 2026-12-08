@@ -1312,3 +1312,40 @@ body.tcs-home ::selection {
   .site-nav,
   .site-header { transition: none !important; }
 }
+
+
+/* Re-home legacy fixed controls inside the new horizontal header. */
+.site-header-actions .tcs-language-switch {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-header-actions .tcs-language-switch select {
+  min-width: 68px;
+  min-height: 36px;
+  padding: 0 26px 0 10px;
+  border: 1px solid var(--home-line);
+  border-radius: 2px;
+  background: var(--home-white);
+  color: var(--home-ink-soft);
+}
+
+@media (max-width: 920px) {
+  .site-header .tcs-menu-toggle {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
