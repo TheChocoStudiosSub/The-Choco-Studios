@@ -56,6 +56,7 @@ if (root) {
     ],
     "founder-profile": [".founder-portrait", ".founder-copy"],
     work: [".work-heading", ".work-index-row"],
+    ecosystem: [".ecosystem-heading", ".ecosystem-core", ".ecosystem-card"],
     services: [".services-heading", ".service-card"],
     principles: [
       ".principles-editorial > h2",
