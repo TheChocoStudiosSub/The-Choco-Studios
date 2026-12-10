@@ -8,7 +8,7 @@
   const PAYPAL_BUTTON_ID = "GECFA9WJVD5PG";
   const css = `
     #tcs-donate-root{position:fixed;right:22px;bottom:22px;z-index:2147483000;font-family:inherit;color:#17283b}
-    #tcs-donate-trigger{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:12px 18px;background:#10243a;color:#fff;font:600 13px/1.2 inherit;letter-spacing:.01em;box-shadow:0 8px 28px rgba(16,36,58,.2);cursor:pointer;transition:transform .2s,background .2s}
+    #tcs-donate-trigger{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:12px 18px;background:#10243a;color:#fff;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.01em;box-shadow:0 8px 28px rgba(16,36,58,.2);cursor:pointer;transition:transform .2s,background .2s}
     #tcs-donate-trigger:hover{background:#1b3855;transform:translateY(-2px)}
     #tcs-donate-trigger svg{width:16px;height:16px;flex:none}
     #tcs-donate-backdrop{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(9,19,31,.58);backdrop-filter:blur(5px)}
@@ -25,7 +25,7 @@
     .tcs-donate-choice small{display:block;margin-top:4px;color:#77818c;font-size:11px}
     .tcs-donate-arrow{color:#8b7652;font-size:20px}
     #tcs-donate-paypal{margin-top:18px;min-height:48px}
-    #tcs-donate-back{display:none;margin-top:15px;border:0;background:transparent;color:#667381;font:600 12px inherit;cursor:pointer}
+    #tcs-donate-back{display:none;margin-top:15px;border:0;background:transparent;color:#667381;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
     #tcs-donate-status{margin:12px 0 0;color:#687482;font-size:12px;line-height:1.5}
     @media(max-width:520px){#tcs-donate-root{right:14px;bottom:14px}#tcs-donate-trigger{padding:11px 15px}#tcs-donate-dialog{padding:24px 20px;border-radius:17px}}
     @media(prefers-reduced-motion:reduce){#tcs-donate-trigger,.tcs-donate-choice{transition:none}}
@@ -94,7 +94,7 @@
     return paypalPromise;
   }
   async function showPaypal() {
-    title.textContent = "Support TCS Insight";
+    title.textContent = "Support The Choco Studios";
     copy.textContent = "Your contribution helps support independent work from The Choco Studios. PayPal processes the payment in USD.";
     regions.hidden = true;
     back.style.display = "inline-block";
