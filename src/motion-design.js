@@ -86,92 +86,73 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 
 
 function installLiquidSurface(hero) {
-  if (hero.querySelector(".tcs-liquid-surface")) return;
-  const ns = "http://www.w3.org/2000/svg";
-  let defs = document.getElementById("tcs-liquid-defs");
-  if (!defs) {
-    defs = document.createElementNS(ns, "svg");
-    defs.id = "tcs-liquid-defs";
-    defs.setAttribute("aria-hidden", "true");
-    defs.setAttribute("width", "0");
-    defs.setAttribute("height", "0");
-    defs.style.cssText = "position:absolute;pointer-events:none;overflow:hidden";
-    defs.innerHTML = '<filter id="tcs-liquid-filter" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="8" result="waterNoise"><animate attributeName="baseFrequency" dur="13s" values="0.012 0.018;0.018 0.012;0.012 0.018" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="waterNoise" scale="0" xChannelSelector="R" yChannelSelector="G" /></filter>';
-    document.body.appendChild(defs);
-  }
+  if (hero.querySelector(".tcs-liquid-canvas")) return;
+  const canvas = document.createElement("canvas");
+  canvas.className = "tcs-liquid-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  hero.appendChild(canvas);
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false, powerPreference: "low-power" });
+  if (!gl) { canvas.remove(); return; }
 
-  const surface = document.createElement("div");
-  surface.className = "tcs-liquid-surface";
-  surface.setAttribute("aria-hidden", "true");
-  hero.appendChild(surface);
-  const displacement = defs.querySelector("feDisplacementMap");
-  const rings = [];
-  let last = null;
-  let lastTime = 0;
-  let raf = 0;
-  let currentX = -500, currentY = -500, targetX = -500, targetY = -500;
-  let velocity = 0;
-
-  const createRipple = (x, y, strength = 1) => {
-    const ring = document.createElement("span");
-    ring.className = "tcs-liquid-ripple";
-    ring.style.left = x + "px";
-    ring.style.top = y + "px";
-    ring.style.setProperty("--ripple-strength", strength);
-    surface.appendChild(ring);
-    rings.push(ring);
-    ring.addEventListener("animationend", () => {
-      ring.remove();
-      const index = rings.indexOf(ring);
-      if (index !== -1) rings.splice(index, 1);
-    }, { once: true });
+  const vertexSource = "attribute vec2 a_position; varying vec2 v_uv; void main(){v_uv=a_position*0.5+0.5;gl_Position=vec4(a_position,0.0,1.0);}";
+  const fragmentSource = "precision mediump float; varying vec2 v_uv; uniform vec2 u_resolution; uniform vec2 u_pointer; uniform float u_time; uniform float u_age; uniform float u_force; uniform float u_active; void main(){vec2 d=v_uv-u_pointer;d.x*=u_resolution.x/u_resolution.y;float r=length(d);float a=atan(d.y,d.x);float fade=exp(-r*5.8)*exp(-u_age*0.58)*u_active;float w=sin(r*112.0-u_age*9.0+sin(a*3.0)*0.7);float w2=sin(r*68.0-u_age*6.2+a*1.8);float crest=pow(max(0.0,w),5.0);float trough=pow(max(0.0,-w),4.0);float caustic=sin(a*7.0+r*34.0-u_time*0.8)*0.5+0.5;float edge=smoothstep(0.0,0.10,r)*(1.0-smoothstep(0.34,0.56,r));float alpha=fade*edge*(0.12+crest*0.62+trough*0.20+caustic*0.10)*(0.45+u_force*0.65);vec3 deep=vec3(0.30,0.32,0.31);vec3 light=vec3(1.0,0.985,0.94);vec3 color=mix(deep,light,clamp(0.55+w*0.8+w2*0.15+crest*0.5,0.0,1.0));color+=vec3(0.12,0.105,0.075)*trough;gl_FragColor=vec4(color,clamp(alpha,0.0,0.76));}";
+  const compile = (type, source) => {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { gl.deleteShader(shader); return null; }
+    return shader;
   };
-
-  const render = () => {
-    currentX += (targetX - currentX) * .17;
-    currentY += (targetY - currentY) * .17;
-    velocity *= .91;
-    surface.style.setProperty("--water-x", currentX + "px");
-    surface.style.setProperty("--water-y", currentY + "px");
-    surface.style.setProperty("--water-strength", Math.min(1, .28 + velocity * .055));
-    if (displacement) displacement.setAttribute("scale", String(Math.min(46, 9 + velocity * 2.1)));
-    if (Math.abs(targetX-currentX)+Math.abs(targetY-currentY) > .3 || velocity > .12) {
-      raf = requestAnimationFrame(render);
-    } else {
-      raf = 0;
-      if (displacement) displacement.setAttribute("scale", "7");
-    }
+  const vertex = compile(gl.VERTEX_SHADER, vertexSource);
+  const fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+  if (!vertex || !fragment) { canvas.remove(); return; }
+  const program = gl.createProgram();
+  gl.attachShader(program, vertex);
+  gl.attachShader(program, fragment);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { canvas.remove(); return; }
+  gl.useProgram(program);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+  const position = gl.getAttribLocation(program, "a_position");
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+  const resolution = gl.getUniformLocation(program, "u_resolution");
+  const pointer = gl.getUniformLocation(program, "u_pointer");
+  const time = gl.getUniformLocation(program, "u_time");
+  const age = gl.getUniformLocation(program, "u_age");
+  const force = gl.getUniformLocation(program, "u_force");
+  const active = gl.getUniformLocation(program, "u_active");
+  let px=-2, py=-2, impulseAge=9, intensity=0, lastX=0, lastY=0, lastAt=0, frame=0, started=performance.now();
+  const resize = () => {
+    const rect=hero.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.max(1,Math.round(rect.width*dpr)); canvas.height=Math.max(1,Math.round(rect.height*dpr));
+    gl.viewport(0,0,canvas.width,canvas.height); gl.uniform2f(resolution,canvas.width,canvas.height);
   };
-
-  hero.addEventListener("pointermove", event => {
-    const rect = hero.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    const now = performance.now();
-    if (last && now > lastTime) {
-      const dx = x - last.x, dy = y - last.y;
-      velocity = Math.min(18, Math.hypot(dx, dy));
-      if (velocity > 8 && now - lastTime > 42) createRipple(x, y, Math.min(1.4, velocity / 12));
-    }
-    last = { x, y };
-    lastTime = now;
-    targetX = x;
-    targetY = y;
-    if (!raf) raf = requestAnimationFrame(render);
-  }, { passive: true });
-
-  hero.addEventListener("pointerdown", event => {
-    const rect = hero.getBoundingClientRect();
-    createRipple(event.clientX - rect.left, event.clientY - rect.top, 1.65);
-    velocity = 17;
-    if (!raf) raf = requestAnimationFrame(render);
-  }, { passive: true });
-
-  hero.addEventListener("pointerleave", () => {
-    targetX = -500;
-    targetY = -500;
-    velocity = 0;
-    if (!raf) raf = requestAnimationFrame(render);
-    last = null;
-  });
+  resize();
+  const observer=new ResizeObserver(resize); observer.observe(hero);
+  const draw = now => {
+    const elapsed=(now-started)/1000, live=Math.max(0,1-Math.max(0,impulseAge-1.6)/1.4);
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(pointer,px,py); gl.uniform1f(time,elapsed); gl.uniform1f(age,impulseAge);
+    gl.uniform1f(force,intensity); gl.uniform1f(active,live); gl.drawArrays(gl.TRIANGLES,0,6);
+    impulseAge+=0.016; intensity*=0.986;
+    if(impulseAge<5.5&&live>0.01) frame=requestAnimationFrame(draw); else frame=0;
+  };
+  const disturb = (event, amount) => {
+    const rect=hero.getBoundingClientRect();
+    px=(event.clientX-rect.left)/rect.width; py=1-(event.clientY-rect.top)/rect.height;
+    impulseAge=0; intensity=Math.min(1.8,Math.max(intensity*0.55,amount));
+    if(!frame) frame=requestAnimationFrame(draw);
+  };
+  hero.addEventListener("pointermove",event=>{
+    const now=performance.now(), distance=Math.hypot(event.clientX-lastX,event.clientY-lastY);
+    const speed=lastAt?Math.min(1.8,distance/Math.max(8,now-lastAt)*0.16):0.35;
+    if(distance>2) disturb(event,0.65+speed);
+    lastX=event.clientX; lastY=event.clientY; lastAt=now;
+  },{passive:true});
+  hero.addEventListener("pointerdown",event=>disturb(event,1.8),{passive:true});
+  hero.addEventListener("pointerleave",()=>{lastAt=0;},{passive:true});
+  window.addEventListener("pagehide",()=>{if(frame)cancelAnimationFrame(frame);observer.disconnect();},{once:true});
 }
