@@ -11,6 +11,7 @@ const boot = () => {
   const panels = [...root.querySelectorAll(":scope > [data-panel]")];
   const lines = [...hero.querySelectorAll(".hero-title-line > span")];
   const loader = document.querySelector("#tcs-intro-loader");
+  if (!reduced.matches) installLiquidSurface(hero);
 
   const revealPanel = (panel) => {
     const targets = panel.querySelectorAll(".statement-mask > span,.statement-detail > p,.statement-actions > a,.services-heading > *, .service-card,.founder-copy > *, .work-heading > *, .work-index-row,.ecosystem-card,.principles-editorial > *, .footer-editorial > *");
@@ -82,3 +83,95 @@ const boot = () => {
   }
 };
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot,{once:true}); else boot();
+
+
+function installLiquidSurface(hero) {
+  if (hero.querySelector(".tcs-liquid-surface")) return;
+  const ns = "http://www.w3.org/2000/svg";
+  let defs = document.getElementById("tcs-liquid-defs");
+  if (!defs) {
+    defs = document.createElementNS(ns, "svg");
+    defs.id = "tcs-liquid-defs";
+    defs.setAttribute("aria-hidden", "true");
+    defs.setAttribute("width", "0");
+    defs.setAttribute("height", "0");
+    defs.style.cssText = "position:absolute;pointer-events:none;overflow:hidden";
+    defs.innerHTML = '<filter id="tcs-liquid-filter" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="8" result="waterNoise"><animate attributeName="baseFrequency" dur="13s" values="0.012 0.018;0.018 0.012;0.012 0.018" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="waterNoise" scale="0" xChannelSelector="R" yChannelSelector="G" /></filter>';
+    document.body.appendChild(defs);
+  }
+
+  const surface = document.createElement("div");
+  surface.className = "tcs-liquid-surface";
+  surface.setAttribute("aria-hidden", "true");
+  hero.appendChild(surface);
+  const displacement = defs.querySelector("feDisplacementMap");
+  const rings = [];
+  let last = null;
+  let lastTime = 0;
+  let raf = 0;
+  let currentX = -500, currentY = -500, targetX = -500, targetY = -500;
+  let velocity = 0;
+
+  const createRipple = (x, y, strength = 1) => {
+    const ring = document.createElement("span");
+    ring.className = "tcs-liquid-ripple";
+    ring.style.left = x + "px";
+    ring.style.top = y + "px";
+    ring.style.setProperty("--ripple-strength", strength);
+    surface.appendChild(ring);
+    rings.push(ring);
+    ring.addEventListener("animationend", () => {
+      ring.remove();
+      const index = rings.indexOf(ring);
+      if (index !== -1) rings.splice(index, 1);
+    }, { once: true });
+  };
+
+  const render = () => {
+    currentX += (targetX - currentX) * .17;
+    currentY += (targetY - currentY) * .17;
+    velocity *= .91;
+    surface.style.setProperty("--water-x", currentX + "px");
+    surface.style.setProperty("--water-y", currentY + "px");
+    surface.style.setProperty("--water-strength", Math.min(1, .28 + velocity * .055));
+    if (displacement) displacement.setAttribute("scale", String(Math.min(46, 9 + velocity * 2.1)));
+    if (Math.abs(targetX-currentX)+Math.abs(targetY-currentY) > .3 || velocity > .12) {
+      raf = requestAnimationFrame(render);
+    } else {
+      raf = 0;
+      if (displacement) displacement.setAttribute("scale", "7");
+    }
+  };
+
+  hero.addEventListener("pointermove", event => {
+    const rect = hero.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const now = performance.now();
+    if (last && now > lastTime) {
+      const dx = x - last.x, dy = y - last.y;
+      velocity = Math.min(18, Math.hypot(dx, dy));
+      if (velocity > 8 && now - lastTime > 42) createRipple(x, y, Math.min(1.4, velocity / 12));
+    }
+    last = { x, y };
+    lastTime = now;
+    targetX = x;
+    targetY = y;
+    if (!raf) raf = requestAnimationFrame(render);
+  }, { passive: true });
+
+  hero.addEventListener("pointerdown", event => {
+    const rect = hero.getBoundingClientRect();
+    createRipple(event.clientX - rect.left, event.clientY - rect.top, 1.65);
+    velocity = 17;
+    if (!raf) raf = requestAnimationFrame(render);
+  }, { passive: true });
+
+  hero.addEventListener("pointerleave", () => {
+    targetX = -500;
+    targetY = -500;
+    velocity = 0;
+    if (!raf) raf = requestAnimationFrame(render);
+    last = null;
+  });
+}
