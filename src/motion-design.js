@@ -1,6 +1,6 @@
 
 import { gsap } from "gsap";
-import { installWaterSurface } from "./water-surface.js";
+import { installCursorLight } from "./cursor-light.js";
 
 const boot = () => {
   const root = document.querySelector("#home");
@@ -12,7 +12,7 @@ const boot = () => {
   const panels = [...root.querySelectorAll(":scope > [data-panel]")];
   const lines = [...hero.querySelectorAll(".hero-title-line > span")];
   const loader = document.querySelector("#tcs-intro-loader");
-  if (!reduced.matches) installWaterSurface(hero);
+  if (!reduced.matches) installCursorLight(hero);
 
   const revealPanel = (panel) => {
     const targets = panel.querySelectorAll(".statement-mask > span,.statement-detail > p,.statement-actions > a,.services-heading > *, .service-card,.founder-copy > *, .work-heading > *, .work-index-row,.ecosystem-card,.principles-editorial > *, .footer-editorial > *");
