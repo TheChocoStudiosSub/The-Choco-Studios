@@ -158,12 +158,12 @@
 @media(prefers-reduced-motion:reduce){#home>.view-panel::before{animation:none!important}.tcs-intro-loader__wordmark::after{animation:none!important}}
 
 
-/* Interactive height-field water surface */
-#home>.hero.view-panel{position:relative;isolation:isolate;overflow:hidden;background:transparent}
-#home>.hero.view-panel::before{z-index:-1}
-.tcs-water-canvas{position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+/* Cursor-following luminous refraction */
+#home>.hero.view-panel{position:relative;isolation:isolate;overflow:hidden}
+.tcs-cursor-light{position:absolute;z-index:1;inset:0;width:100%;height:100%;display:block;pointer-events:none;mix-blend-mode:screen;opacity:.96}
 #home>.hero.view-panel>.hero-inner{position:relative;z-index:2}
 #home>.hero.view-panel .hero-content{position:relative;z-index:2}
 #home>.hero.view-panel .hero-guilloche{position:relative;z-index:2}
-@media(max-width:850px){.tcs-water-canvas{opacity:.92}}
-@media(prefers-reduced-motion:reduce){.tcs-water-canvas{display:none!important}}
+#home>.hero.view-panel .tcs-cinema-transition{z-index:20}
+@media(max-width:850px){.tcs-cursor-light{opacity:.78}}
+@media(prefers-reduced-motion:reduce){.tcs-cursor-light{display:none!important}}
