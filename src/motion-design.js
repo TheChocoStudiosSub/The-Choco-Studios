@@ -1,163 +1,84 @@
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+import { gsap } from "gsap";
 
 const boot = () => {
   const root = document.querySelector("#home");
-  const hero = root?.querySelector(':scope > [data-panel="home"]');
-  if (!root || !hero) return;
+  if (!root) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const hero = root.querySelector(':scope > [data-panel="home"]');
+  if (!hero) return;
+  const panels = [...root.querySelectorAll(":scope > [data-panel]")];
+  const lines = [...hero.querySelectorAll(".hero-title-line > span")];
+  const loader = document.querySelector("#tcs-intro-loader");
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  if (reducedMotion.matches) {
+  const revealPanel = (panel) => {
+    const targets = panel.querySelectorAll(".statement-mask > span,.statement-detail > p,.statement-actions > a,.services-heading > *, .service-card,.founder-copy > *, .work-heading > *, .work-index-row,.ecosystem-card,.principles-editorial > *, .footer-editorial > *");
+    if (!targets.length) return;
+    gsap.killTweensOf(targets);
+    gsap.fromTo(targets,{autoAlpha:0,y:28,filter:"blur(7px)"},{autoAlpha:1,y:0,filter:"blur(0px)",duration:1.1,stagger:.075,ease:"power3.out",delay:.25,clearProps:"opacity,visibility,transform,filter"});
+  };
+
+  if (reduced.matches) {
     root.classList.add("tcs-motion-ready");
-    return;
+    loader?.remove();
+  } else {
+    const tl = gsap.timeline();
+    if (loader) {
+      const word = loader.querySelector(".tcs-intro-loader__wordmark");
+      tl.fromTo(word,{autoAlpha:0,y:12,letterSpacing:".42em"},{autoAlpha:1,y:0,letterSpacing:".24em",duration:1.05},0);
+      tl.to(loader.querySelectorAll(".tcs-intro-loader__curtain"),{scaleY:0,duration:1.15,stagger:.06,ease:"power4.inOut"},1.15);
+      tl.to(loader,{autoAlpha:0,duration:.45,onComplete:()=>loader.remove()},1.95);
+    }
+    if(lines.length) tl.fromTo(lines,{yPercent:110,autoAlpha:0,filter:"blur(9px)"},{yPercent:0,autoAlpha:1,filter:"blur(0px)",duration:1.3,stagger:.16,clearProps:"transform,opacity,visibility,filter"},.95);
+    const rule=hero.querySelector(".hero-double-rule");
+    if(rule) tl.fromTo(rule,{scaleX:0,autoAlpha:0},{scaleX:1,autoAlpha:1,duration:1},1.35);
+    const lead=hero.querySelector(".hero-lead");
+    if(lead) tl.fromTo(lead,{y:18,autoAlpha:0,filter:"blur(5px)"},{y:0,autoAlpha:1,filter:"blur(0px)",duration:.9,clearProps:"all"},1.55);
+    const actions=hero.querySelectorAll(".hero-actions .hero-cta");
+    if(actions.length) tl.fromTo(actions,{y:18,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.12,clearProps:"all"},1.72);
+    const path=hero.querySelector(".hero-guilloche path");
+    if(path) gsap.fromTo(path,{strokeDasharray:1000,strokeDashoffset:1000},{strokeDashoffset:0,duration:3.2,delay:.5,ease:"power2.out"});
+    const ornament=hero.querySelector(".hero-guilloche");
+    if(ornament) gsap.to(ornament,{rotation:360,duration:100,repeat:-1,ease:"none"});
+    root.classList.add("tcs-motion-ready");
   }
 
-  const heroLines = [...hero.querySelectorAll(".hero-title-line > span")];
-  const heroRule = hero.querySelector(".hero-double-rule");
-  const heroLead = hero.querySelector(".hero-lead");
-  const heroActions = [...hero.querySelectorAll(".hero-actions .hero-cta")];
-  const guilloche = hero.querySelector(".hero-guilloche");
-  const guillochePath = guilloche?.querySelector("path");
-
-  const intro = gsap.timeline({ defaults: { ease: "power3.out" }, delay: .12 });
-  if (heroLines.length) {
-    intro.to(heroLines, {
-      clipPath: "inset(0 0 -4% 0)",
-      y: 0,
-      duration: 1.05,
-      stagger: .14
-    }, 0);
-  }
-  if (heroRule) {
-    intro.fromTo(heroRule, { scaleX: .15, autoAlpha: .35 }, {
-      scaleX: 1, autoAlpha: 1, duration: .8
-    }, .38);
-    intro.fromTo(heroRule, { "--tcs-rule-sweep": 0 }, {
-      "--tcs-rule-sweep": 1, duration: .9, ease: "power2.inOut"
-    }, .48);
-  }
-  if (heroLead) {
-    intro.fromTo(heroLead, { y: 18, autoAlpha: 0 }, {
-      y: 0, autoAlpha: 1, duration: .8, clearProps: "transform,opacity,visibility"
-    }, .56);
-  }
-  if (heroActions.length) {
-    intro.fromTo(heroActions, { y: 16, autoAlpha: 0 }, {
-      y: 0, autoAlpha: 1, duration: .65, stagger: .1,
-      clearProps: "transform,opacity,visibility"
-    }, .72);
-  }
-  if (guillochePath) {
-    gsap.to(guillochePath, {
-      strokeDashoffset: 0, duration: 2.2, delay: .25, ease: "power2.out"
-    });
-  }
-  if (guilloche) {
-    gsap.to(guilloche, {
-      rotation: 360, duration: 78, ease: "none", repeat: -1,
-      transformOrigin: "50% 50%"
-    });
-  }
-
-  root.classList.add("tcs-motion-ready");
-
-  if (finePointer.matches) {
-    hero.addEventListener("pointermove", (event) => {
-      const bounds = hero.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - .5;
-      const y = (event.clientY - bounds.top) / bounds.height - .5;
-      gsap.to(hero, {
-        "--tcs-motion-x": (x * -13) + "px",
-        "--tcs-motion-y": (y * -11) + "px",
-        duration: .65, ease: "power2.out", overwrite: "auto"
-      });
-    }, { passive: true });
-    hero.addEventListener("pointerleave", () => {
-      gsap.to(hero, {
-        "--tcs-motion-x": "0px", "--tcs-motion-y": "0px",
-        duration: .8, ease: "power3.out", overwrite: "auto"
-      });
-    });
-  }
-
-  const tiltCards = [...root.querySelectorAll(".service-card, .ecosystem-card")];
-  if (finePointer.matches) {
-    tiltCards.forEach((card) => {
-      const moveX = gsap.quickTo(card, "rotationY", { duration: .38, ease: "power3.out" });
-      const moveY = gsap.quickTo(card, "rotationX", { duration: .38, ease: "power3.out" });
-      card.addEventListener("pointermove", (event) => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - .5;
-        const y = (event.clientY - rect.top) / rect.height - .5;
-        moveX(x * 3.2);
-        moveY(y * -3.2);
-      }, { passive: true });
-      card.addEventListener("pointerleave", () => {
-        moveX(0);
-        moveY(0);
-      });
-    });
-  }
-
-  const magneticTargets = [...root.querySelectorAll(".hero-cta, .statement-action, .service-card-link, .ecosystem-link, .footer-contact-cta")];
-  if (finePointer.matches) {
-    magneticTargets.forEach((target) => {
-      const xTo = gsap.quickTo(target, "x", { duration: .36, ease: "power3.out" });
-      const yTo = gsap.quickTo(target, "y", { duration: .36, ease: "power3.out" });
-      target.addEventListener("pointermove", (event) => {
-        const rect = target.getBoundingClientRect();
-        xTo(((event.clientX - rect.left) / rect.width - .5) * 5);
-        yTo(((event.clientY - rect.top) / rect.height - .5) * 4);
-      }, { passive: true });
-      target.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
-      target.addEventListener("blur", () => { xTo(0); yTo(0); });
-    });
-  }
-
-  const panelObserver = new MutationObserver((entries) => {
-    entries.forEach((entry) => {
-      const panel = entry.target;
-      if (!panel.classList.contains("is-active")) return;
-      const animatedTargets = panel.querySelectorAll(
-        ".service-card-link, .ecosystem-link, .ecosystem-note, .founder-profile-link, .principles-list article, .footer-contact-cta"
-      );
-      gsap.fromTo(animatedTargets,
-        { y: 13, autoAlpha: 0 },
-        {
-          y: 0, autoAlpha: 1, duration: .62, stagger: .065,
-          ease: "power3.out", delay: .12,
-          clearProps: "transform,opacity,visibility",
-          overwrite: "auto"
-        }
-      );
-    });
+  const transition=document.createElement("div");
+  transition.className="tcs-cinema-transition";
+  hero.appendChild(transition);
+  let previous=hero;
+  const observer=new MutationObserver(records=>{
+    for(const record of records){
+      const panel=record.target;
+      if(!panel.classList.contains("is-active")||panel===previous) continue;
+      previous=panel;
+      if(reduced.matches) continue;
+      gsap.fromTo(transition,{scaleY:0,transformOrigin:"bottom center"},{scaleY:1,duration:.38,ease:"power3.inOut",onComplete:()=>{
+        gsap.set(transition,{transformOrigin:"top center"});
+        gsap.to(transition,{scaleY:0,duration:.62,ease:"power4.inOut"});
+        revealPanel(panel);
+      }});
+    }
   });
+  panels.forEach(panel=>observer.observe(panel,{attributes:true,attributeFilter:["class"]}));
 
-  root.querySelectorAll(":scope > [data-panel]").forEach((panel) => {
-    panelObserver.observe(panel, { attributes: true, attributeFilter: ["class"] });
-  });
-
-  const nav = document.querySelector(".side-nav");
-  nav?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("focus", () => link.classList.add("is-motion-focused"));
-    link.addEventListener("blur", () => link.classList.remove("is-motion-focused"));
-  });
-
-  if (typeof finePointer.addEventListener === "function") {
-    finePointer.addEventListener("change", () => {
-      if (!finePointer.matches) {
-        gsap.set(tiltCards, { rotationX: 0, rotationY: 0 });
-        gsap.set(magneticTargets, { x: 0, y: 0 });
-      }
+  if(fine){
+    hero.addEventListener("pointermove",event=>{
+      const r=hero.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;
+      gsap.to(hero,{"--tcs-motion-x":(x*-17)+"px","--tcs-motion-y":(y*-13)+"px",duration:1.1,ease:"power2.out",overwrite:"auto"});
+    },{passive:true});
+    hero.addEventListener("pointerleave",()=>gsap.to(hero,{"--tcs-motion-x":"0px","--tcs-motion-y":"0px",duration:1.4,ease:"power3.out"}));
+    root.querySelectorAll(".service-card,.ecosystem-card").forEach(card=>{
+      const x=gsap.quickTo(card,"rotationY",{duration:.65,ease:"power3.out"});
+      const y=gsap.quickTo(card,"rotationX",{duration:.65,ease:"power3.out"});
+      card.addEventListener("pointermove",event=>{
+        const r=card.getBoundingClientRect();
+        x(((event.clientX-r.left)/r.width-.5)*2.2);
+        y(((event.clientY-r.top)/r.height-.5)*-2.2);
+      },{passive:true});
+      card.addEventListener("pointerleave",()=>{x(0);y(0)});
     });
   }
 };
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", boot, { once: true });
-} else {
-  boot();
-}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot,{once:true}); else boot();
