@@ -1,0 +1,123 @@
+/* TCS Motion Design System */
+:root {
+  --tcs-motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --tcs-motion-duration: 720ms;
+}
+#home > .hero.view-panel {
+  isolation: isolate;
+  overflow: hidden;
+}
+#home > .hero.view-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 32% 24% at 78% 22%, rgba(178, 143, 103, .15), transparent 72%),
+    radial-gradient(ellipse 28% 34% at 18% 82%, rgba(255, 250, 238, .48), transparent 72%);
+  transform: translate3d(var(--tcs-motion-x, 0), var(--tcs-motion-y, 0), 0);
+  will-change: transform;
+}
+.hero-title-line { display: block; overflow: hidden; }
+.hero-title-line > span {
+  display: inline-block;
+  clip-path: inset(0 0 105% 0);
+  transform: translate3d(0, .16em, 0);
+  will-change: clip-path, transform;
+}
+.hero-double-rule {
+  position: relative;
+  overflow: hidden;
+  transform-origin: left center;
+}
+.hero-double-rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(201, 174, 126, .9), transparent);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.hero-guilloche {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.hero-guilloche path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+.hero-lead { will-change: transform, opacity; }
+.hero-actions .hero-cta { will-change: transform; }
+#home > .view-panel .service-card,
+#home > .view-panel .ecosystem-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+#home > .view-panel .service-card,
+#home > .view-panel .ecosystem-card,
+#home > .view-panel .work-index-row,
+#home > .view-panel .principles-list article {
+  will-change: transform;
+}
+#home > .view-panel .service-card-link,
+#home > .view-panel .ecosystem-link,
+#home > .view-panel .footer-contact-cta {
+  position: relative;
+  overflow: hidden;
+}
+#home > .view-panel .service-card-link::after,
+#home > .view-panel .ecosystem-link::after,
+#home > .view-panel .footer-contact-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(201,174,126,.2) 48%, transparent 76%);
+  transform: translateX(-120%);
+  transition: transform 680ms var(--tcs-motion-ease);
+  pointer-events: none;
+}
+#home > .view-panel .service-card-link:hover::after,
+#home > .view-panel .ecosystem-link:hover::after,
+#home > .view-panel .footer-contact-cta:hover::after {
+  transform: translateX(120%);
+}
+.side-nav a {
+  position: relative;
+  overflow: hidden;
+}
+.side-nav a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 5px;
+  height: 1px;
+  background: var(--brass);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 360ms var(--tcs-motion-ease);
+}
+.side-nav a:hover::after,
+.side-nav a.is-current::after { transform: scaleX(1); }
+.tcs-motion-ready .hero-title-line > span { clip-path: inset(0); transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  #home > .hero.view-panel::before { transition: transform 240ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home > .hero.view-panel::before,
+  .hero-title-line > span,
+  .hero-guilloche,
+  .hero-guilloche path,
+  #home > .view-panel .service-card,
+  #home > .view-panel .ecosystem-card,
+  #home > .view-panel .work-index-row,
+  #home > .view-panel .principles-list article {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+    will-change: auto !important;
+  }
+}
