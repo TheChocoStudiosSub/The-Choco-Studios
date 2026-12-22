@@ -149,17 +149,17 @@
 
     <main>
       <h1>Verifikasi Resmi<br>Anggota Tim Sales.</h1>
-      <p class="intro">Pastikan orang yang menghubungi Anda benar terdaftar sebagai anggota tim sales atau mitra resmi The Choco Studios. Masukkan kode ID mitra atau nomor WhatsApp yang digunakan untuk menghubungi Anda.</p>
+      <p class="intro">Pastikan orang yang menghubungi Anda benar terdaftar sebagai anggota tim sales atau mitra resmi The Choco Studios. Cari nama anggota sales, kode ID mitra, atau nomor WhatsApp yang digunakan untuk menghubungi Anda.</p>
 
       <section class="verify-box" aria-labelledby="search-title">
-        <label class="field-label" id="search-title" for="partner-search">Kode ID mitra atau nomor WhatsApp</label>
+        <label class="field-label" id="search-title" for="partner-search">Nama sales, kode ID mitra, atau nomor WhatsApp</label>
         <form id="verify-form" autocomplete="off">
           <div class="search-row">
-            <input id="partner-search" name="q" type="search" inputmode="search" placeholder="Contoh: TCS-001 atau 62812..." maxlength="40" aria-describedby="search-hint">
+            <input id="partner-search" name="q" type="search" inputmode="search" placeholder="Contoh: Hani, TCS-001, atau 0812..." maxlength="40" aria-describedby="search-hint">
             <button id="search-button" type="submit">Verifikasi</button>
           </div>
         </form>
-        <p class="hint" id="search-hint">Pencarian berjalan otomatis saat Anda mengetik. Nomor WhatsApp dapat dimasukkan dengan atau tanpa tanda +.</p>
+        <p class="hint" id="search-hint">Ketik nama lengkap atau sebagian nama sales, kode mitra, maupun nomor WhatsApp. Pencarian nama tidak harus sama persis.</p>
         <div class="result-area" id="result-area" aria-live="polite" aria-atomic="true">
           <div class="empty-state">Hasil verifikasi akan ditampilkan di area ini.</div>
         </div>
@@ -310,7 +310,7 @@
         const sequence = ++requestSequence;
         if (activeController) activeController.abort();
         if (!value) {
-          resultArea.innerHTML = '<div class="empty-state">Masukkan kode ID mitra atau nomor WhatsApp untuk memulai verifikasi.</div>';
+          resultArea.innerHTML = '<div class="empty-state">Masukkan nama sales, kode ID mitra, atau nomor WhatsApp untuk memulai verifikasi.</div>';
           button.disabled = false;
           button.textContent = "Verifikasi";
           return;
@@ -321,21 +321,22 @@
         }
 
         const safeCode = value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+        const safeName = value.replace(/[(),.*\\"]/g, " ").replace(/\\s+/g, " ").trim();
         const phone = normalizePhone(value);
         const params = new URLSearchParams({
           select: "partner_code,full_name,role,whatsapp_number,status,joined_at",
-          limit: "5"
+          limit: "10",
+          order: "full_name.asc"
         });
-        if (safeCode && phone) {
-          params.set("or", "(partner_code.ilike." + safeCode + ",whatsapp_number.eq." + phone + ")");
-        } else if (safeCode) {
-          params.set("partner_code", "ilike." + safeCode);
-        } else if (phone) {
-          params.set("whatsapp_number", "eq." + phone);
-        } else {
-          showState("missing", "FORMAT PENCARIAN TIDAK VALID", "Masukkan kode mitra seperti TCS-001 atau nomor WhatsApp yang valid.");
+        const filters = [];
+        if (safeName.length >= 2) filters.push("full_name.ilike.*" + safeName + "*");
+        if (safeCode.length >= 3) filters.push("partner_code.ilike.*" + safeCode + "*");
+        if (/^\\+?[0-9\\s().-]+$/.test(value) && phone.length >= 8) filters.push("whatsapp_number.eq." + phone);
+        if (!filters.length) {
+          showState("missing", "FORMAT PENCARIAN TIDAK VALID", "Masukkan minimal 2 karakter nama sales, kode mitra seperti TCS-001, atau nomor WhatsApp yang valid.");
           return;
         }
+        params.set("or", "(" + filters.join(",") + ")");
         activeController = new AbortController();
         showState("loading", "MEMERIKSA DATA", "Menghubungkan ke daftar mitra resmi The Choco Studios...");
         button.disabled = true;
