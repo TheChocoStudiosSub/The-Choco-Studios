@@ -274,12 +274,20 @@
 
         const safeCode = value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
         const phone = normalizePhone(value);
-        const filter = "(partner_code.ilike." + safeCode + ",whatsapp_number.eq." + phone + ")";
         const params = new URLSearchParams({
           select: "partner_code,full_name,role,whatsapp_number,status,joined_at",
-          or: filter,
           limit: "5"
         });
+        if (safeCode && phone) {
+          params.set("or", "(partner_code.ilike." + safeCode + ",whatsapp_number.eq." + phone + ")");
+        } else if (safeCode) {
+          params.set("partner_code", "ilike." + safeCode);
+        } else if (phone) {
+          params.set("whatsapp_number", "eq." + phone);
+        } else {
+          showState("missing", "FORMAT PENCARIAN TIDAK VALID", "Masukkan kode mitra seperti TCS-001 atau nomor WhatsApp yang valid.");
+          return;
+        }
         activeController = new AbortController();
         showState("loading", "MEMERIKSA DATA", "Menghubungkan ke daftar mitra resmi The Choco Studios...");
         button.disabled = true;
