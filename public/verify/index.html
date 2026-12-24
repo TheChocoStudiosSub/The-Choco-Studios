@@ -349,15 +349,9 @@
 
         const qrWrap = document.createElement("div");
         qrWrap.className = "id-qr";
-        const qr = document.createElement("img");
-        qr.alt = "QR code untuk memverifikasi identitas sales";
-        qr.width = 208;
-        qr.height = 208;
-        qr.loading = "eager";
         const qrLabel = document.createElement("span");
         qrLabel.className = "id-qr-label";
         qrLabel.textContent = "SCAN TO VERIFY";
-        qrWrap.append(qr, qrLabel);
         main.append(person, qrWrap);
 
         const data = document.createElement("div");
@@ -414,15 +408,23 @@
 
         card.append(identity, actions, disclaimer);
         const verifyUrl = new URL("/verify/?q=" + encodeURIComponent(partner.partner_code || ""), window.location.origin).toString();
-        const fallbackQr = () => {
-          qrWrap.replaceChildren();
+        try {
+          new QRCode(qrWrap, {
+            text: verifyUrl,
+            width: 208,
+            height: 208,
+            colorDark: "#171917",
+            colorLight: "#f4f0e7",
+            correctLevel: QRCode.CorrectLevel.L
+          });
+          qrWrap.append(qrLabel);
+        } catch (error) {
           const fallback = document.createElement("span");
           fallback.className = "id-qr-fallback";
           fallback.textContent = partner.partner_code || "TCS VERIFY";
           qrWrap.append(fallback, qrLabel);
-        };
-        qr.onerror = fallbackQr;
-        qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=208x208&margin=8&color=171917&bgcolor=f4f0e7&data=" + encodeURIComponent(verifyUrl);
+          console.error("QR generation failed:", error);
+        }
         return card;
       }
       function renderResults(rows) {
