@@ -135,6 +135,61 @@
     @media(max-width:390px){.brand-copy strong{font-size:8px;letter-spacing:.1em}.brand-copy span{font-size:8px}.back{font-size:8px;padding:0 10px}.fraud{grid-template-columns:1fr}.fraud-icon{width:38px;height:38px}}
     @media(prefers-reduced-motion:reduce){.back:hover,.search-row button:hover,.whatsapp:hover{transform:none}}
 
+
+    /* Digital sales identity card */
+    .partner-card{position:relative;overflow:hidden;border:1px solid rgba(182,242,41,.34);border-radius:24px;background:#171917;box-shadow:0 28px 70px rgba(0,0,0,.34)}
+    .partner-card:before{position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#b6f229 0%,#e8f6c5 48%,#b6f229 100%);content:""}
+    .identity-card{position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,4vw,34px);background:radial-gradient(circle at 85% 18%,rgba(182,242,41,.12),transparent 30%),linear-gradient(135deg,#20251b 0%,#141714 58%,#101210 100%)}
+    .identity-card:after{position:absolute;z-index:-1;right:-72px;bottom:-150px;width:360px;height:360px;border:1px solid rgba(182,242,41,.11);border-radius:50%;box-shadow:0 0 0 28px rgba(182,242,41,.018),0 0 0 58px rgba(182,242,41,.014);content:""}
+    .id-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .id-brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .id-brand img{width:42px;height:42px;flex:0 0 42px;object-fit:cover;border-radius:12px;background:#f1ebdd}
+    .id-brand-copy{display:grid;gap:3px;min-width:0}
+    .id-brand-copy strong{color:#f1ebdd;font:700 10px/1.3 var(--mono);letter-spacing:.13em}
+    .id-brand-copy span{color:#9ca294;font:500 8px/1.4 var(--mono);letter-spacing:.09em}
+    .id-status{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:8px 11px;border:1px solid rgba(182,242,41,.36);border-radius:999px;background:rgba(182,242,41,.08);color:#c8f77a;font:700 8px/1.2 var(--mono);letter-spacing:.09em}
+    .id-status:before{width:7px;height:7px;border-radius:50%;background:currentColor;content:"";box-shadow:0 0 10px currentColor}
+    .partner-card.is-inactive{border-color:rgba(229,195,126,.35)}
+    .partner-card.is-inactive:before{background:linear-gradient(90deg,#d4a64e,#f0d9a6,#d4a64e)}
+    .partner-card.is-inactive .identity-card{background:radial-gradient(circle at 85% 18%,rgba(229,195,126,.1),transparent 30%),linear-gradient(135deg,#25221b 0%,#171613 58%,#11110f 100%)}
+    .partner-card.is-inactive .id-status{border-color:rgba(229,195,126,.4);background:rgba(229,195,126,.09);color:#e5c37e}
+    .id-main{display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:24px;padding:26px 0 22px}
+    .id-person{display:flex;align-items:center;gap:18px;min-width:0}
+    .id-avatar{display:grid;place-items:center;width:82px;height:100px;flex:0 0 82px;border:1px solid rgba(182,242,41,.32);border-radius:13px;background:linear-gradient(145deg,rgba(182,242,41,.17),rgba(255,255,255,.035));color:#d9f99a;font:600 25px/1 var(--display);letter-spacing:.02em}
+    .id-person-copy{min-width:0}
+    .id-overline{margin:0 0 8px;color:#a7bd82;font:500 8px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+    .partner-name{margin:0;color:#f5f3eb;font:600 clamp(1.8rem,4.5vw,2.8rem)/.98 var(--body);letter-spacing:-.055em;overflow-wrap:anywhere}
+    .partner-role{margin:10px 0 0;color:#c3d1ae;font-size:11px;font-weight:600}
+    .id-qr{display:grid;justify-items:center;gap:8px;padding:10px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:#f4f0e7}
+    .id-qr canvas{display:block;width:104px!important;height:104px!important;max-width:100%}
+    .id-qr-label{color:#22251d;font:700 7px/1.3 var(--mono);letter-spacing:.09em;text-align:center}
+    .id-qr-fallback{display:grid;place-items:center;width:104px;height:104px;color:#34392a;font:700 10px/1.4 var(--mono);text-align:center}
+    .id-data{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+    .id-data-item{min-width:0;padding:15px 14px 15px 0}
+    .id-data-item+.id-data-item{padding-left:16px;border-left:1px solid rgba(255,255,255,.1)}
+    .id-data-item span{display:block;margin-bottom:6px;color:#929b88;font:500 7px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .id-data-item strong{display:block;color:#f1ebdd;font:600 11px/1.5 var(--mono);overflow-wrap:anywhere}
+    .id-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:17px}
+    .id-bottom p{margin:0;color:#a1a697;font-size:9px;line-height:1.6}
+    .id-bottom strong{color:#d8e8c0;font:600 8px/1.4 var(--mono);letter-spacing:.1em;text-align:right}
+    .partner-actions{margin-top:14px}
+    .partner-actions .whatsapp{background:#b6f229;color:#151a0d}
+    .id-print{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 17px;border:1px solid rgba(218,196,157,.24);border-radius:12px;background:rgba(255,255,255,.035);color:#e8dfcf;font:600 9px/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
+    .id-print:hover{border-color:rgba(182,242,41,.5);background:rgba(182,242,41,.08)}
+    .card-disclaimer{margin:12px 0 0;color:#92978b;font-size:9px;line-height:1.7}
+    @media(max-width:560px){.identity-card{padding:20px 16px}.id-topline{align-items:flex-start}.id-brand img{width:36px;height:36px;flex-basis:36px}.id-brand-copy strong{font-size:8px}.id-brand-copy span{font-size:7px}.id-status{padding:7px 8px;font-size:7px}.id-main{grid-template-columns:minmax(0,1fr) 92px;gap:12px;padding:22px 0 18px}.id-person{align-items:flex-start;flex-direction:column;gap:12px}.id-avatar{width:58px;height:66px;flex-basis:66px;font-size:20px}.partner-name{font-size:clamp(1.45rem,7vw,2rem)}.partner-role{font-size:10px}.id-qr{padding:7px;border-radius:10px}.id-qr canvas,.id-qr-fallback{width:76px!important;height:76px!important}.id-qr-label{font-size:6px}.id-data{grid-template-columns:1fr 1fr}.id-data-item{padding:12px 8px 12px 0}.id-data-item+.id-data-item{padding-left:10px}.id-data-item:nth-child(3){padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}.id-data-item:nth-child(4){border-top:1px solid rgba(255,255,255,.1)}.id-data-item strong{font-size:9px}.id-bottom{align-items:flex-start;flex-direction:column}.id-bottom strong{text-align:left}}
+    @media print{
+      @page{size:A4 portrait;margin:18mm}
+      html,body{background:#fff!important;color:#111!important}
+      body *{visibility:hidden!important}
+      .partner-card,.partner-card *{visibility:visible!important}
+      .partner-card{position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      .partner-actions,.card-disclaimer,.fraud,.topbar,.site-footer,.verify-box>form,.verify-box>.field-label,.verify-box>.hint{display:none!important}
+      .verify-box{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+      main{padding:0!important}
+      .result-area{margin:0!important}
+    }
+
   </style>
 </head>
 <body>
@@ -181,6 +236,7 @@
     </footer>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
   <script>
     (() => {
       "use strict";
@@ -231,80 +287,159 @@
         return item;
       }
 
-      function renderPartner(partner) {
-        const card = document.createElement("article");
-        card.className = "partner-card";
-        const head = document.createElement("div");
-        head.className = "partner-head";
-        const caption = document.createElement("small");
-        caption.textContent = "Official partner record";
-        const badge = document.createElement("span");
-        badge.className = "verified";
-        badge.textContent = "TERVERIFIKASI RESMI";
-        head.append(caption, badge);
+      function initials(name) {
+        return String(name || "TCS").trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join("").toUpperCase();
+      }
 
-        const body = document.createElement("div");
-        body.className = "partner-body";
+      function maskPhone(value) {
+        const digits = String(value || "").replace(/\D/g, "");
+        if (!digits) return "Tidak tersedia";
+        return digits.length > 7 ? digits.slice(0, 4) + " •••• •• " + digits.slice(-3) : digits;
+      }
+
+      function renderPartner(partner) {
+        const isActive = String(partner.status || "").toUpperCase() === "AKTIF";
+        const card = document.createElement("article");
+        card.className = "partner-card" + (isActive ? "" : " is-inactive");
+        const identity = document.createElement("div");
+        identity.className = "identity-card";
+
+        const top = document.createElement("div");
+        top.className = "id-topline";
+        const brand = document.createElement("div");
+        brand.className = "id-brand";
+        const logo = document.createElement("img");
+        logo.src = "/the-choco-studios-logo.png";
+        logo.alt = "The Choco Studios";
+        logo.width = 42;
+        logo.height = 42;
+        const brandCopy = document.createElement("div");
+        brandCopy.className = "id-brand-copy";
+        const brandName = document.createElement("strong");
+        brandName.textContent = "THE CHOCO STUDIOS";
+        const brandType = document.createElement("span");
+        brandType.textContent = "OFFICIAL SALES IDENTITY";
+        brandCopy.append(brandName, brandType);
+        brand.append(logo, brandCopy);
+        const status = document.createElement("span");
+        status.className = "id-status";
+        status.textContent = isActive ? "VERIFIED · ACTIVE" : "MEMBERSHIP INACTIVE";
+        top.append(brand, status);
+
+        const main = document.createElement("div");
+        main.className = "id-main";
+        const person = document.createElement("div");
+        person.className = "id-person";
+        const avatar = document.createElement("div");
+        avatar.className = "id-avatar";
+        avatar.setAttribute("aria-label", "Inisial " + initials(partner.full_name));
+        avatar.textContent = initials(partner.full_name);
+        const personCopy = document.createElement("div");
+        personCopy.className = "id-person-copy";
+        const overline = document.createElement("p");
+        overline.className = "id-overline";
+        overline.textContent = "IDENTITAS RESMI";
         const name = document.createElement("h2");
         name.className = "partner-name";
-        name.textContent = partner.full_name;
+        name.textContent = partner.full_name || "Nama tidak tersedia";
         const role = document.createElement("p");
         role.className = "partner-role";
         role.textContent = partner.role || "Official Sales Partner";
-        const details = document.createElement("div");
-        details.className = "details";
-        details.append(
-          makeDetail("Kode ID Mitra", partner.partner_code),
-          makeDetail("Nomor WhatsApp terdaftar", partner.whatsapp_number),
-          makeDetail("Bulan bergabung", partner.joined_at),
-          makeDetail("Status keanggotaan", partner.status)
+        personCopy.append(overline, name, role);
+        person.append(avatar, personCopy);
+
+        const qrWrap = document.createElement("div");
+        qrWrap.className = "id-qr";
+        const qr = document.createElement("canvas");
+        qr.setAttribute("aria-label", "QR code untuk memverifikasi identitas sales");
+        const qrLabel = document.createElement("span");
+        qrLabel.className = "id-qr-label";
+        qrLabel.textContent = "SCAN TO VERIFY";
+        qrWrap.append(qr, qrLabel);
+        main.append(person, qrWrap);
+
+        const data = document.createElement("div");
+        data.className = "id-data";
+        const makeIdItem = (label, value) => {
+          const item = document.createElement("div");
+          item.className = "id-data-item";
+          const title = document.createElement("span");
+          title.textContent = label;
+          const content = document.createElement("strong");
+          content.textContent = value || "Tidak tersedia";
+          item.append(title, content);
+          return item;
+        };
+        data.append(
+          makeIdItem("Partner identity no.", partner.partner_code),
+          makeIdItem("Registered contact", maskPhone(partner.whatsapp_number)),
+          makeIdItem("Member since", partner.joined_at),
+          makeIdItem("Membership status", isActive ? "AKTIF" : "NONAKTIF")
         );
+
+        const bottom = document.createElement("div");
+        bottom.className = "id-bottom";
+        const note = document.createElement("p");
+        note.textContent = "Kartu identitas digital anggota resmi The Choco Studios.";
+        const issuer = document.createElement("strong");
+        issuer.textContent = "ISSUED BY TCS";
+        bottom.append(note, issuer);
+        identity.append(top, main, data, bottom);
+
         const actions = document.createElement("div");
         actions.className = "partner-actions";
-        const contact = document.createElement("a");
-        contact.className = "whatsapp";
-        contact.href = "https://wa.me/" + encodeURIComponent(partner.whatsapp_number);
-        contact.target = "_blank";
-        contact.rel = "noopener noreferrer";
-        contact.textContent = "Hubungi melalui WhatsApp";
-        actions.append(contact);
-        const note = document.createElement("p");
-        note.className = "note";
-        note.textContent = "Data ini diambil langsung dari daftar mitra resmi The Choco Studios.";
-        body.append(name, role, details, actions, note);
-        card.append(head, body);
+        if (partner.whatsapp_number) {
+          const contact = document.createElement("a");
+          contact.className = "whatsapp";
+          contact.href = "https://wa.me/" + encodeURIComponent(normalizePhone(partner.whatsapp_number));
+          contact.target = "_blank";
+          contact.rel = "noopener noreferrer";
+          contact.textContent = "Hubungi melalui WhatsApp";
+          actions.append(contact);
+        }
+        const print = document.createElement("button");
+        print.className = "id-print";
+        print.type = "button";
+        print.textContent = "Cetak / Simpan PDF";
+        print.addEventListener("click", () => window.print());
+        actions.append(print);
+
+        const disclaimer = document.createElement("p");
+        disclaimer.className = "card-disclaimer";
+        disclaimer.textContent = isActive
+          ? "Status keanggotaan diperiksa langsung dari basis data resmi TCS. Pindai QR untuk memeriksa status terbaru."
+          : "Keanggotaan ini sudah tidak aktif. Kartu ditampilkan hanya sebagai catatan verifikasi dan tidak memberikan kewenangan mewakili TCS.";
+
+        card.append(identity, actions, disclaimer);
+        const verifyUrl = new URL("/verify/?q=" + encodeURIComponent(partner.partner_code || ""), window.location.origin).toString();
+        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+          window.QRCode.toCanvas(qr, verifyUrl, { width: 208, margin: 1, color: { dark: "#171917", light: "#f4f0e7" }, errorCorrectionLevel: "M" }, (error) => {
+            if (error) {
+              qrWrap.replaceChildren();
+              const fallback = document.createElement("span");
+              fallback.className = "id-qr-fallback";
+              fallback.textContent = partner.partner_code || "TCS VERIFY";
+              qrWrap.append(fallback, qrLabel);
+            }
+          });
+        } else {
+          qrWrap.replaceChildren();
+          const fallback = document.createElement("span");
+          fallback.className = "id-qr-fallback";
+          fallback.textContent = partner.partner_code || "TCS VERIFY";
+          qrWrap.append(fallback, qrLabel);
+        }
         return card;
       }
-
       function renderResults(rows) {
         if (!rows.length) {
           showState("missing", "TIDAK TERDAFTAR", "ID atau nomor WhatsApp tersebut TIDAK TERDAFTAR sebagai perwakilan resmi The Choco Studios (TCS). Jangan melakukan pembayaran atau memberikan data sensitif kepada pihak tersebut.");
           return;
         }
         const fragment = document.createDocumentFragment();
-        rows.forEach((partner) => {
-          if (partner.status === "AKTIF") {
-            fragment.append(renderPartner(partner));
-          } else {
-            const box = document.createElement("div");
-            box.className = "state state--inactive";
-            const icon = document.createElement("span");
-            icon.className = "state-icon";
-            icon.setAttribute("aria-hidden", "true");
-            icon.textContent = "!";
-            const copy = document.createElement("div");
-            const heading = document.createElement("strong");
-            heading.textContent = "MITRA SUDAH NONAKTIF";
-            const message = document.createElement("p");
-            message.textContent = (partner.full_name || "Mitra ini") + " dengan kode " + (partner.partner_code || "tidak tersedia") + " sudah tidak aktif bekerja sama dengan The Choco Studios. Status ini tidak memberikan kewenangan untuk mewakili TCS.";
-            copy.append(heading, message);
-            box.append(icon, copy);
-            fragment.append(box);
-          }
-        });
+        rows.forEach((partner) => fragment.append(renderPartner(partner)));
         resultArea.replaceChildren(fragment);
       }
-
       async function searchPartners(rawValue) {
         const value = rawValue.trim();
         const sequence = ++requestSequence;
@@ -321,7 +456,7 @@
         }
 
         const safeCode = value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
-        const safeName = value.replace(/[(),.*\\"]/g, " ").replace(/\\s+/g, " ").trim();
+        const safeName = value.replace(/[(),.*"\\]/g, " ").replace(/\s+/g, " ").trim();
         const phone = normalizePhone(value);
         const params = new URLSearchParams({
           select: "partner_code,full_name,role,whatsapp_number,status,joined_at",
@@ -331,7 +466,7 @@
         const filters = [];
         if (safeName.length >= 2) filters.push("full_name.ilike.*" + safeName + "*");
         if (safeCode.length >= 3) filters.push("partner_code.ilike.*" + safeCode + "*");
-        if (/^\\+?[0-9\\s().-]+$/.test(value) && phone.length >= 8) filters.push("whatsapp_number.eq." + phone);
+        if (/^\+?[0-9\s().-]+$/.test(value) && phone.length >= 8) filters.push("whatsapp_number.eq." + phone);
         if (!filters.length) {
           showState("missing", "FORMAT PENCARIAN TIDAK VALID", "Masukkan minimal 2 karakter nama sales, kode mitra seperti TCS-001, atau nomor WhatsApp yang valid.");
           return;
@@ -379,6 +514,12 @@
         window.clearTimeout(debounceTimer);
         searchPartners(input.value);
       });
+
+      const initialQuery = new URLSearchParams(window.location.search).get("q");
+      if (initialQuery) {
+        input.value = initialQuery;
+        searchPartners(initialQuery);
+      }
     })();
   </script>
 </body>
