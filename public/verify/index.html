@@ -172,8 +172,8 @@
     .partner-actions .whatsapp{background:#b6f229;color:#151a0d}
     .id-print{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 17px;border:1px solid rgba(218,196,157,.24);border-radius:12px;background:rgba(255,255,255,.035);color:#e8dfcf;font:600 9px/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
     .id-print:hover{border-color:rgba(182,242,41,.5);background:rgba(182,242,41,.08)}
-    .card-disclaimer{margin:12px 0 0;color:#92978b;font-size:9px;line-height:1.7}
-    @media(max-width:560px){.identity-card{padding:20px 16px}.id-topline{align-items:flex-start}.id-brand img{width:36px;height:36px;flex-basis:36px}.id-brand-copy strong{font-size:8px}.id-brand-copy span{font-size:7px}.id-status{padding:7px 8px;font-size:7px}.id-main{grid-template-columns:minmax(0,1fr);gap:0;padding:22px 0 18px}.id-person{align-items:flex-start;flex-direction:column;gap:12px}.id-avatar{width:58px;height:66px;flex-basis:66px;font-size:20px}.partner-name{font-size:clamp(1.45rem,7vw,2rem)}.partner-role{font-size:10px}.id-data{grid-template-columns:1fr 1fr}.id-data-item{padding:12px 8px 12px 0}.id-data-item+.id-data-item{padding-left:10px}.id-data-item:nth-child(3){padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}.id-data-item:nth-child(4){border-top:1px solid rgba(255,255,255,.1)}.id-data-item strong{font-size:9px}.id-bottom{align-items:flex-start;flex-direction:column}.id-bottom strong{text-align:left}}
+    .card-disclaimer{max-width:100%;margin:0;padding:0 22px 18px;color:#a1a697;font-size:9px;line-height:1.65;overflow-wrap:anywhere}
+    @media(max-width:560px){.card-disclaimer{padding:0 17px 16px;font-size:8px;line-height:1.6}.identity-card{padding:20px 16px}.id-topline{align-items:flex-start}.id-brand img{width:36px;height:36px;flex-basis:36px}.id-brand-copy strong{font-size:8px}.id-brand-copy span{font-size:7px}.id-status{padding:7px 8px;font-size:7px}.id-main{grid-template-columns:minmax(0,1fr);gap:0;padding:22px 0 18px}.id-person{align-items:flex-start;flex-direction:column;gap:12px}.id-avatar{width:58px;height:66px;flex-basis:66px;font-size:20px}.partner-name{font-size:clamp(1.45rem,7vw,2rem)}.partner-role{font-size:10px}.id-data{grid-template-columns:1fr 1fr}.id-data-item{padding:12px 8px 12px 0}.id-data-item+.id-data-item{padding-left:10px}.id-data-item:nth-child(3){padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}.id-data-item:nth-child(4){border-top:1px solid rgba(255,255,255,.1)}.id-data-item strong{font-size:9px}.id-bottom{align-items:flex-start;flex-direction:column}.id-bottom strong{text-align:left}}
     @media print{
       @page{size:A4 portrait;margin:18mm}
       html,body{background:#fff!important;color:#111!important}
@@ -394,7 +394,7 @@
         const disclaimer = document.createElement("p");
         disclaimer.className = "card-disclaimer";
         disclaimer.textContent = isActive
-          ? "Status keanggotaan diperiksa langsung dari basis data resmi TCS."
+          ? "Status anggota diverifikasi melalui basis data resmi TCS."
           : "Keanggotaan ini sudah tidak aktif. Kartu ditampilkan hanya sebagai catatan verifikasi dan tidak memberikan kewenangan mewakili TCS.";
 
         card.append(identity, actions, disclaimer);
